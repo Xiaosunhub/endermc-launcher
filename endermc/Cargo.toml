@@ -1,0 +1,42 @@
+[package]
+name = "endermc"
+description = "EnderMC launcher - Minecraft launcher for China, built on the portablemc core: yggdrasil third-party login (LittleSkin etc.), offline login with local skins, BMCLAPI mirror, robust TLS certificate handling, GUI."
+version = "0.2.2"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+portablemc = { workspace = true }
+
+clap = { workspace = true, features = ["derive", "env"] }
+ctrlc.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+uuid = { workspace = true, features = ["v4", "v5"] }
+sha2.workspace = true
+chrono.workspace = true
+
+# Local skin server (offline skins).
+base64.workspace = true
+md5.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "fs", "time", "net", "macros"] }
+reqwest = { workspace = true, features = ["charset", "http2", "system-proxy", "json", "form", "rustls-no-provider"] }
+web-view = { version = "0.7.3", features = ["edge"] }
+
+# Windows-only GUI (double-click mode).
+[target.'cfg(windows)'.dependencies]
+native-windows-gui = { version = "1.0", features = ["notice"] }
+native-windows-derive = "1.0"
+winapi = { version = "0.3", features = ["wincon", "winuser", "commctrl", "wingdi"] }
+
+[target.'cfg(windows)'.build-dependencies]
+embed-resource = "3"
+
+[[bin]]
+name = "endermc"
+path = "src/main.rs"

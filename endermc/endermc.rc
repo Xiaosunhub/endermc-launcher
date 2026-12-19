@@ -1,0 +1,29 @@
+// Embedded application manifest (common controls v6, required by nwg).
+1 24 "endermc.exe.manifest"
+
+// Version information (also reduces antivirus false-positive risk).
+1 VERSIONINFO
+FILEVERSION     0,2,1,0
+PRODUCTVERSION  0,2,1,0
+FILEOS          0x40004L   // VOS_NT_WINDOWS32
+FILETYPE        0x1L       // VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404B0"
+    BEGIN
+      VALUE "CompanyName",      "EnderMC"
+      VALUE "FileDescription",  "EnderMC Minecraft Launcher"
+      VALUE "FileVersion",      "0.2.1.0"
+      VALUE "InternalName",     "endermc"
+      VALUE "LegalCopyright",   "MIT License"
+      VALUE "OriginalFilename", "endermc.exe"
+      VALUE "ProductName",      "EnderMC"
+      VALUE "ProductVersion",   "0.2.1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0804, 1200
+  END
+END
